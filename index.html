@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025 대한민국 경제 분석</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans KR', 'Inter', sans-serif; }
+    .chart-container { position: relative; height: 320px; }
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    .nav-link {
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-link:hover {
+      color: #60a5fa;
+      border-bottom: 2px solid #60a5fa;
+    }
+    .kpi-card {
+      background: linear-gradient(135deg, #1e293b 0%, #162032 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100">
+
+  <!-- ===== Sticky Navigation ===== -->
+  <nav class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-700/60 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-14">
+        <span class="text-sm font-bold text-blue-400 tracking-wide hidden sm:block">🇰🇷 KR Economy 2025</span>
+        <div class="flex items-center gap-1 sm:gap-3 overflow-x-auto text-xs sm:text-sm font-medium text-slate-400">
+          <a href="#gdp" class="nav-link px-2 py-1 whitespace-nowrap hover:text-blue-400">GDP</a>
+          <a href="#cpi" class="nav-link px-2 py-1 whitespace-nowrap hover:text-amber-400">CPI</a>
+          <a href="#bci" class="nav-link px-2 py-1 whitespace-nowrap hover:text-violet-400">경기지수</a>
+          <a href="#unemployment" class="nav-link px-2 py-1 whitespace-nowrap hover:text-red-400">실업률</a>
+          <a href="#trade" class="nav-link px-2 py-1 whitespace-nowrap hover:text-emerald-400">수출입</a>
+          <a href="#rate" class="nav-link px-2 py-1 whitespace-nowrap hover:text-amber-400">기준금리</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 text-center">
+    <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+      <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse inline-block"></span>
+      2025년 연간 분석 리포트
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-bold text-slate-100 mb-4 leading-tight">
+      2025 대한민국<br class="sm:hidden" /> 경제 주요 지표
+    </h1>
+    <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+      한국은행 ECOS 및 통계청 공개 데이터를 기반으로 2025년 GDP 성장률, 물가, 경기지수,
+      실업률, 수출입, 기준금리 추이를 분석합니다.
+    </p>
+  </section>
+
+  <!-- ===== KPI Cards ===== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+
+      <!-- GDP 성장률 -->
+      <div class="kpi-card rounded-xl p-5 border border-slate-700 hover:border-blue-500/50 transition-colors">
+        <p class="text-slate-400 text-xs font-medium mb-1 uppercase tracking-wide">GDP 성장률</p>
+        <p class="text-3xl font-bold text-blue-400">+2.0<span class="text-xl">%</span></p>
+        <p class="text-slate-500 text-xs mt-1">2025년 전년대비</p>
+        <p class="text-slate-400 text-xs mt-2">1분기 내수 부진 후<br/>2~4분기 점진 회복</p>
+      </div>
+
+      <!-- 연평균 CPI -->
+      <div class="kpi-card rounded-xl p-5 border border-slate-700 hover:border-amber-500/50 transition-colors">
+        <p class="text-slate-400 text-xs font-medium mb-1 uppercase tracking-wide">연평균 CPI</p>
+        <p class="text-3xl font-bold text-amber-400">+2.1<span class="text-xl">%</span></p>
+        <p class="text-slate-500 text-xs mt-1">2025년 전년동월비</p>
+        <p class="text-slate-400 text-xs mt-2">상반기 환율 상승<br/>하반기 유가 안정</p>
+      </div>
+
+      <!-- 기준금리 -->
+      <div class="kpi-card rounded-xl p-5 border border-slate-700 hover:border-emerald-500/50 transition-colors">
+        <p class="text-slate-400 text-xs font-medium mb-1 uppercase tracking-wide">기준금리</p>
+        <p class="text-3xl font-bold text-emerald-400">2.50<span class="text-xl">%</span></p>
+        <p class="text-slate-500 text-xs mt-1">2025.04 이후 동결</p>
+        <p class="text-slate-400 text-xs mt-2">한은 4차례 인하<br/>3.25% → 2.50%</p>
+      </div>
+
+      <!-- 연간 수출증감 -->
+      <div class="kpi-card rounded-xl p-5 border border-slate-700 hover:border-emerald-500/50 transition-colors">
+        <p class="text-slate-400 text-xs font-medium mb-1 uppercase tracking-wide">연간 수출</p>
+        <p class="text-3xl font-bold text-emerald-400">6,910<span class="text-sm font-normal text-slate-400 ml-1">억$</span></p>
+        <p class="text-slate-500 text-xs mt-1">2025년 통관기준 합계</p>
+        <p class="text-slate-400 text-xs mt-2">반도체·자동차 중심<br/>수출 증가세 유지</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Section 1: GDP ===== -->
+  <section id="gdp" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-1 h-8 rounded bg-blue-500"></div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-100">GDP 성장률</h2>
+        <p class="text-slate-400 text-sm">분기별 전기대비(QoQ) 및 전년동기대비(YoY) 성장률 (%)</p>
+      </div>
+    </div>
+    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5">
+      <div class="chart-container">
+        <canvas id="gdpChart"></canvas>
+      </div>
+      <p class="text-slate-500 text-xs mt-4">
+        * Q1: 탄핵 정국 및 내수 부진으로 전기대비 -0.2% 역성장. Q2~Q4 점진적 회복.
+        출처: 한국은행 ECOS 국민소득통계
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Section 2: CPI ===== -->
+  <section id="cpi" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-1 h-8 rounded bg-amber-500"></div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-100">소비자물가지수 (CPI)</h2>
+        <p class="text-slate-400 text-sm">월별 전년동월대비 상승률 (%)</p>
+      </div>
+    </div>
+    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5">
+      <div class="chart-container">
+        <canvas id="cpiChart"></canvas>
+      </div>
+      <p class="text-slate-500 text-xs mt-4">
+        * 상반기 원/달러 환율 상승으로 수입물가 압력. 하반기 국제유가 안정으로 상승폭 둔화.
+        출처: 통계청 소비자물가조사
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Section 3: 경기종합지수 ===== -->
+  <section id="bci" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-1 h-8 rounded bg-violet-500"></div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-100">경기종합지수</h2>
+        <p class="text-slate-400 text-sm">선행·동행지수 순환변동치 (2020=100)</p>
+      </div>
+    </div>
+    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5">
+      <div class="chart-container">
+        <canvas id="bciChart"></canvas>
+      </div>
+      <p class="text-slate-500 text-xs mt-4">
+        * 선행지수는 6~9개월 후 경기 방향을 예측. 2분기 이후 상승 전환으로 하반기 경기 회복 신호.
+        출처: 통계청 경기종합지수
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Section 4: 실업률 ===== -->
+  <section id="unemployment" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-1 h-8 rounded bg-red-500"></div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-100">실업률</h2>
+        <p class="text-slate-400 text-sm">월별 실업률 (%)</p>
+      </div>
+    </div>
+    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5">
+      <div class="chart-container">
+        <canvas id="unemploymentChart"></canvas>
+      </div>
+      <p class="text-slate-500 text-xs mt-4">
+        * 연평균 3.0%. 1~2월 계절적 실업률 상승 후 봄철 취업시즌에 하락. 하반기 안정적 유지.
+        출처: 통계청 경제활동인구조사
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Section 5: 수출입 ===== -->
+  <section id="trade" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-1 h-8 rounded bg-emerald-500"></div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-100">수출입 동향</h2>
+        <p class="text-slate-400 text-sm">월별 수출·수입 (억 달러, 통관기준)</p>
+      </div>
+    </div>
+    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5">
+      <div class="chart-container">
+        <canvas id="tradeChart"></canvas>
+      </div>
+      <p class="text-slate-500 text-xs mt-4">
+        * 연간 수출 6,910억 달러, 수입 6,575억 달러. 무역수지 흑자 335억 달러.
+        반도체·자동차 수출 견조. 출처: 관세청 수출입 무역통계
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Section 6: 기준금리 ===== -->
+  <section id="rate" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-1 h-8 rounded bg-amber-500"></div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-100">기준금리</h2>
+        <p class="text-slate-400 text-sm">한국은행 기준금리 변동 추이 (%)</p>
+      </div>
+    </div>
+    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5">
+      <div class="chart-container">
+        <canvas id="rateChart"></canvas>
+      </div>
+      <p class="text-slate-500 text-xs mt-4">
+        * 한국은행 2024.11 첫 인하(3.25%→3.00%) 이후 2025.01(2.75%), 02(2.50%)→ 2025.04(2.50%) 4차례 인하 후 동결.
+        출처: 한국은행 통화정책
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-slate-700/60 bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid sm:grid-cols-3 gap-6 text-sm text-slate-500 mb-8">
+        <div>
+          <p class="text-slate-300 font-semibold mb-2">데이터 출처</p>
+          <ul class="space-y-1">
+            <li>· 한국은행 ECOS 국민소득통계</li>
+            <li>· 통계청 소비자물가조사</li>
+            <li>· 통계청 경기종합지수</li>
+            <li>· 통계청 경제활동인구조사</li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-slate-300 font-semibold mb-2">추가 출처</p>
+          <ul class="space-y-1">
+            <li>· 관세청 수출입 무역통계</li>
+            <li>· 한국은행 통화정책 결정</li>
+            <li>· 한국은행 경제통계시스템</li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-slate-300 font-semibold mb-2">유의사항</p>
+          <ul class="space-y-1">
+            <li>· 일부 수치는 잠정치 포함</li>
+            <li>· 2025년 연간 데이터 기준</li>
+            <li>· 투자 자문 목적 아님</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-slate-600 text-xs">© 2025 대한민국 경제 분석 리포트. 공개 데이터 기반 시각화.</p>
+        <p class="text-slate-600 text-xs">Built with Chart.js + Tailwind CSS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Chart Scripts ===== -->
+  <script>
+    // ── 공통 설정 ──────────────────────────────────────────
+    const MONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: {
+            color: '#94a3b8',
+            font: { family: "'Noto Sans KR', 'Inter', sans-serif", size: 12 },
+            padding: 16,
+            usePointStyle: true,
+            pointStyleWidth: 8
+          }
+        },
+        tooltip: {
+          backgroundColor: '#1e293b',
+          titleColor: '#f1f5f9',
+          bodyColor: '#94a3b8',
+          borderColor: '#334155',
+          borderWidth: 1,
+          padding: 10,
+          cornerRadius: 8,
+          titleFont: { family: "'Noto Sans KR', 'Inter', sans-serif", size: 12, weight: '600' },
+          bodyFont: { family: "'Noto Sans KR', 'Inter', sans-serif", size: 12 }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(255,255,255,0.06)' },
+          ticks: { color: '#94a3b8', font: { family: "'Noto Sans KR', 'Inter', sans-serif", size: 11 } },
+          border: { color: '#334155' }
+        },
+        y: {
+          grid: { color: 'rgba(255,255,255,0.06)' },
+          ticks: { color: '#94a3b8', font: { family: "'Noto Sans KR', 'Inter', sans-serif", size: 11 } },
+          border: { color: '#334155' }
+        }
+      }
+    };
+
+    // ── 1. GDP 혼합 차트 ─────────────────────────────────────
+    new Chart(document.getElementById('gdpChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Q1 (1분기)', 'Q2 (2분기)', 'Q3 (3분기)', 'Q4 (4분기)'],
+        datasets: [
+          {
+            type: 'bar',
+            label: '전기대비 QoQ (%)',
+            data: [-0.2, 0.6, 0.5, 0.6],
+            backgroundColor: [
+              'rgba(239,68,68,0.7)',
+              'rgba(59,130,246,0.75)',
+              'rgba(59,130,246,0.75)',
+              'rgba(59,130,246,0.75)'
+            ],
+            borderColor: [
+              'rgba(239,68,68,1)',
+              'rgba(59,130,246,1)',
+              'rgba(59,130,246,1)',
+              'rgba(59,130,246,1)'
+            ],
+            borderWidth: 1.5,
+            borderRadius: 5,
+            barPercentage: 0.45,
+            categoryPercentage: 0.6,
+            yAxisID: 'y'
+          },
+          {
+            type: 'line',
+            label: '전년동기대비 YoY (%)',
+            data: [0.8, 2.1, 2.0, 2.0],
+            borderColor: 'rgba(16,185,129,1)',
+            backgroundColor: 'rgba(16,185,129,0.15)',
+            borderWidth: 2.5,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            pointBackgroundColor: 'rgba(16,185,129,1)',
+            tension: 0.35,
+            fill: true,
+            yAxisID: 'y2'
+          }
+        ]
+      },
+      options: {
+        ...commonOptions,
+        scales: {
+          x: commonOptions.scales.x,
+          y: {
+            ...commonOptions.scales.y,
+            position: 'left',
+            title: { display: true, text: 'QoQ (%)', color: '#94a3b8', font: { size: 11 } }
+          },
+          y2: {
+            ...commonOptions.scales.y,
+            position: 'right',
+            grid: { drawOnChartArea: false },
+            title: { display: true, text: 'YoY (%)', color: '#94a3b8', font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    // ── 2. CPI 라인 차트 ─────────────────────────────────────
+    new Chart(document.getElementById('cpiChart'), {
+      type: 'line',
+      data: {
+        labels: MONTHS,
+        datasets: [{
+          label: '소비자물가 전년동월비 (%)',
+          data: [2.2, 2.0, 2.1, 2.1, 2.3, 2.4, 2.6, 2.0, 1.9, 1.8, 1.9, 2.0],
+          borderColor: 'rgba(245,158,11,1)',
+          backgroundColor: 'rgba(245,158,11,0.12)',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          pointHoverRadius: 7,
+          pointBackgroundColor: 'rgba(245,158,11,1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        ...commonOptions,
+        plugins: {
+          ...commonOptions.plugins,
+          tooltip: {
+            ...commonOptions.plugins.tooltip,
+            callbacks: { label: ctx => ` ${ctx.parsed.y.toFixed(1)}%` }
+          }
+        },
+        scales: {
+          x: commonOptions.scales.x,
+          y: {
+            ...commonOptions.scales.y,
+            min: 1.5,
+            max: 3.0,
+            ticks: {
+              ...commonOptions.scales.y.ticks,
+              callback: v => v.toFixed(1) + '%'
+            }
+          }
+        }
+      }
+    });
+
+    // ── 3. 경기종합지수 듀얼 라인 ───────────────────────────
+    new Chart(document.getElementById('bciChart'), {
+      type: 'line',
+      data: {
+        labels: MONTHS,
+        datasets: [
+          {
+            label: '선행지수 순환변동치',
+            data: [99.8, 99.6, 99.5, 99.7, 100.1, 100.3, 100.5, 100.4, 100.6, 100.8, 101.0, 101.2],
+            borderColor: 'rgba(139,92,246,1)',
+            backgroundColor: 'rgba(139,92,246,0.1)',
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointHoverRadius: 7,
+            pointBackgroundColor: 'rgba(139,92,246,1)',
+            tension: 0.4,
+            fill: false
+          },
+          {
+            label: '동행지수 순환변동치',
+            data: [99.5, 99.4, 99.6, 99.8, 100.0, 100.1, 100.2, 100.3, 100.4, 100.5, 100.6, 100.7],
+            borderColor: 'rgba(59,130,246,1)',
+            backgroundColor: 'rgba(59,130,246,0.1)',
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointHoverRadius: 7,
+            pointBackgroundColor: 'rgba(59,130,246,1)',
+            tension: 0.4,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        ...commonOptions,
+        plugins: {
+          ...commonOptions.plugins,
+          tooltip: {
+            ...commonOptions.plugins.tooltip,
+            callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}` }
+          }
+        },
+        scales: {
+          x: commonOptions.scales.x,
+          y: {
+            ...commonOptions.scales.y,
+            min: 99.0,
+            max: 101.5,
+            ticks: {
+              ...commonOptions.scales.y.ticks,
+              callback: v => v.toFixed(1)
+            }
+          }
+        }
+      }
+    });
+
+    // ── 4. 실업률 라인 차트 ──────────────────────────────────
+    new Chart(document.getElementById('unemploymentChart'), {
+      type: 'line',
+      data: {
+        labels: MONTHS,
+        datasets: [{
+          label: '실업률 (%)',
+          data: [3.5, 3.8, 3.2, 2.8, 2.9, 3.0, 2.8, 2.7, 2.6, 2.7, 2.9, 3.1],
+          borderColor: 'rgba(239,68,68,1)',
+          backgroundColor: 'rgba(239,68,68,0.12)',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          pointHoverRadius: 7,
+          pointBackgroundColor: 'rgba(239,68,68,1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        ...commonOptions,
+        plugins: {
+          ...commonOptions.plugins,
+          tooltip: {
+            ...commonOptions.plugins.tooltip,
+            callbacks: { label: ctx => ` ${ctx.parsed.y.toFixed(1)}%` }
+          }
+        },
+        scales: {
+          x: commonOptions.scales.x,
+          y: {
+            ...commonOptions.scales.y,
+            min: 2.0,
+            max: 4.5,
+            ticks: {
+              ...commonOptions.scales.y.ticks,
+              callback: v => v.toFixed(1) + '%'
+            }
+          }
+        }
+      }
+    });
+
+    // ── 5. 수출입 그룹 막대 차트 ────────────────────────────
+    new Chart(document.getElementById('tradeChart'), {
+      type: 'bar',
+      data: {
+        labels: MONTHS,
+        datasets: [
+          {
+            label: '수출 (억 달러)',
+            data: [550, 490, 600, 580, 610, 590, 620, 580, 600, 620, 600, 570],
+            backgroundColor: 'rgba(16,185,129,0.75)',
+            borderColor: 'rgba(16,185,129,1)',
+            borderWidth: 1.5,
+            borderRadius: 3
+          },
+          {
+            label: '수입 (억 달러)',
+            data: [530, 470, 560, 540, 570, 555, 580, 550, 560, 575, 555, 530],
+            backgroundColor: 'rgba(99,102,241,0.75)',
+            borderColor: 'rgba(99,102,241,1)',
+            borderWidth: 1.5,
+            borderRadius: 3
+          }
+        ]
+      },
+      options: {
+        ...commonOptions,
+        plugins: {
+          ...commonOptions.plugins,
+          tooltip: {
+            ...commonOptions.plugins.tooltip,
+            callbacks: { label: ctx => ` ${ctx.dataset.label.split(' ')[0]}: ${ctx.parsed.y.toLocaleString()} 억달러` }
+          }
+        },
+        scales: {
+          x: {
+            ...commonOptions.scales.x,
+            stacked: false
+          },
+          y: {
+            ...commonOptions.scales.y,
+            min: 400,
+            ticks: {
+              ...commonOptions.scales.y.ticks,
+              callback: v => v.toLocaleString()
+            },
+            title: {
+              display: true,
+              text: '억 달러',
+              color: '#94a3b8',
+              font: { size: 11 }
+            }
+          }
+        }
+      }
+    });
+
+    // ── 6. 기준금리 계단형 라인 차트 ────────────────────────
+    // 월별로 데이터 확장 (12개월)
+    const rateLabels = [
+      '1월','2월','3월','4월','5월','6월',
+      '7월','8월','9월','10월','11월','12월'
+    ];
+    // 2025.01:3.00, 02:2.75, 03:2.75(동결), 04:2.50, 05~12:2.50
+    const rateData = [3.00, 2.75, 2.75, 2.50, 2.50, 2.50, 2.50, 2.50, 2.50, 2.50, 2.50, 2.50];
+
+    new Chart(document.getElementById('rateChart'), {
+      type: 'line',
+      data: {
+        labels: rateLabels,
+        datasets: [{
+          label: '기준금리 (%)',
+          data: rateData,
+          borderColor: 'rgba(245,158,11,1)',
+          backgroundColor: 'rgba(245,158,11,0.12)',
+          borderWidth: 3,
+          pointRadius: 5,
+          pointHoverRadius: 8,
+          pointBackgroundColor: 'rgba(245,158,11,1)',
+          stepped: true,
+          fill: true
+        }]
+      },
+      options: {
+        ...commonOptions,
+        plugins: {
+          ...commonOptions.plugins,
+          tooltip: {
+            ...commonOptions.plugins.tooltip,
+            callbacks: { label: ctx => ` 기준금리: ${ctx.parsed.y.toFixed(2)}%` }
+          }
+        },
+        scales: {
+          x: commonOptions.scales.x,
+          y: {
+            ...commonOptions.scales.y,
+            min: 2.0,
+            max: 3.5,
+            ticks: {
+              ...commonOptions.scales.y.ticks,
+              stepSize: 0.25,
+              callback: v => v.toFixed(2) + '%'
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
